@@ -1,0 +1,25 @@
+[package]
+name = "cuby-motor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "cuby_motor"
+
+[[bin]]
+name = "cz"
+path = "src/cz.rs"
+
+[dependencies]
+corseus-ortak = { workspace = true }
+blake3 = "1.8"
+chrono = { workspace = true }
+flate2 = "1"
+liblzma = { version = "0.4", features = ["static"] }
+postcard = { version = "1", default-features = false, features = ["use-std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-sys = { workspace = true }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+zstd = "0.14"
