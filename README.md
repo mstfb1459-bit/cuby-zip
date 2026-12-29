@@ -2,7 +2,9 @@
 
 [English below](#english)
 
-**İndir / Download:** [CubyZip.exe](indir/CubyZip.exe) (Windows 10/11, kurulum gerekmez / no install needed)
+**İndir / Download:** [CubyZip-Setup.exe](indir/CubyZip-Setup.exe) (Windows 10/11, Türkçe ve İngilizce kurulum / English and Turkish installer)
+
+Kurmadan kullanmak istersen / Portable: [CubyZip.exe](indir/CubyZip.exe)
 
 Proje klasörlerin diski mi dolduruyor? Cuby Zip onları tek bir `.cuby` paketine küçültür, sonra paketi açmadan içindeki tek dosyayı okur, ekler, siler ve yalnız değişenleri günceller. Bilgisayarındaki zip, 7z ve rar arşivlerini de tek listede gösterir. Windows 10 ve 11 için ücretsiz ve açık kaynaktır. Rust ile yazıldı, MIT lisanslıdır. Türkçe ve İngilizce kullanılır.
 
@@ -17,6 +19,14 @@ Yapan: Claude Opus 5.6 (programı tasarlayıp yazdı, gerçek ekranda denedi) ve
 - Durdur: yarıda kesilen paket bozulmaz, Güncelle kaldığı yerden tamamlar
 - Komut satırı: aynı motor [cz.exe](indir/cz.exe) ile de çalışır, yaptığı işler pencerede görünür
 - Rengini sen seçersin: hazır paletler, istediğin ana renk ve arka plan
+
+## Kurulum
+
+1. `CubyZip-Setup.exe` dosyasını indir ve aç. Yönetici izni istemez.
+2. Program imzalı olmadığı için Windows "bilinmeyen uygulama" uyarısı gösterebilir. İstersen Ek bilgi > Yine de çalıştır ile devam et.
+3. Başlat menüsü ve istersen masaüstü kısayolu, `.cuby` simgesi ve sağ tık menüsü kurulumla hazır olur.
+
+Güncellemek için yeni kurulum dosyasını eskisinin üstüne çalıştır, ayarların kalır. Kaldırmak için Windows Ayarlar > Uygulamalar > Cuby Zip.
 
 ## Ne kadar küçülür?
 
@@ -43,7 +53,7 @@ Yapan: Claude Opus 5.6 (programı tasarlayıp yazdı, gerçek ekranda denedi) ve
 - 7z ve rar okumak, zip içinde gezmek için bilgisayarda [7-Zip](https://www.7-zip.org) kurulu olmalı. `.cuby` paketleri ve zip yapmak için gerekmez.
 - İlk açılışta diskler arka planda bir kez taranır; dolu ve dönen bir diskte 10 dakikayı geçebilir. Bu sırada program kullanılır, bir iş verince tarama yer açar, sonra sürer.
 - Zip, 7z ve rar arşivlerinin içi değiştirilmez, okunur ve çıkarılır. Şifreli paket yapılmaz.
-- Sağ tık menüsü ve dosya simgesi program ilk açılınca eklenir. Programı silmeden önce Ayarlar > Genel'den kapat, iz kalmaz. Programı başka klasöre taşırsan bir kez aç, menü yeni yerini bulur.
+- Kurmadan kullanırsan sağ tık menüsü ve dosya simgesi program ilk açılınca eklenir. Bu kopyayı silmeden önce Ayarlar > Genel'den kapat, iz kalmaz. Başka klasöre taşırsan bir kez aç, menü yeni yerini bulur.
 
 ## Derleme
 
@@ -53,9 +63,11 @@ Yapan: Claude Opus 5.6 (programı tasarlayıp yazdı, gerçek ekranda denedi) ve
 
 Program `target\release\CubyZip.exe`, komut satırı `target\release\cz.exe` olarak çıkar. Klasör yolunda Türkçe harf varsa derlemeden önce `CARGO_TARGET_DIR` ile sade bir yol ver, örneğin `C:\derleme`.
 
+Kurulum dosyası için [Inno Setup 7](https://jrsoftware.org/isinfo.php) kur ve `ISCC kurulum\kurulum.iss` çalıştır. Derleme başka klasördeyse `/DKaynak=C:\derleme\release` ekle.
+
 ## Lisans
 
-MIT, bkz. `LICENSE`. Kullanılan hazır parçalar: eframe/egui (pencere), zstd, liblzma, flate2 ve zip (sıkıştırma), blake3 (sağlama), image (resim önizleme).
+MIT, bkz. `LICENSE`. Kullanılan hazır parçalar: eframe/egui (pencere), zstd, liblzma, flate2 ve zip (sıkıştırma), blake3 (sağlama), image (resim önizleme), Inno Setup (kurulum).
 
 ---
 
@@ -74,6 +86,14 @@ Built by Claude Opus 5.6 (designed and wrote the app, tested it on a real screen
 - Stop: a package stopped halfway is not broken, Update finishes the rest
 - Command line: the same engine runs as [cz.exe](indir/cz.exe), and the window shows what it does
 - Pick your own look: ready palettes, any main color and any background
+
+### Install
+
+1. Download and open `CubyZip-Setup.exe`. It does not ask for administrator rights.
+2. The app is not signed, so Windows may show an "unrecognized app" warning. If you want to go on, choose More info > Run anyway.
+3. The Start menu shortcut, an optional desktop shortcut, the `.cuby` icon and the right-click menu are ready after setup.
+
+To update, run the new setup over the old one; your settings stay. To remove it, use Windows Settings > Apps > Cuby Zip.
 
 ### How much smaller?
 
@@ -100,7 +120,7 @@ It depends on what is inside. Text, code and build files shrink a lot; videos, p
 - [7-Zip](https://www.7-zip.org) must be installed to read 7z and rar and to look inside zip files. It is not needed for `.cuby` packages or for making a zip.
 - On first start your drives are scanned once in the background; a full spinning disk can take more than 10 minutes. You can use the app meanwhile: the scan steps aside for your job, then continues.
 - Zip, 7z and rar archives are read and extracted, not edited. Packages cannot be password protected.
-- The right-click menu and file icon are added when the app first opens. Turn them off in Settings > General before you delete the app and nothing is left behind. If you move the app, open it once so the menu finds it.
+- With the portable file, the right-click menu and file icon are added when the app first opens. Turn them off in Settings > General before you delete it and nothing is left behind. If you move it, open it once so the menu finds it.
 
 ### Build
 
@@ -110,6 +130,8 @@ It depends on what is inside. Text, code and build files shrink a lot; videos, p
 
 The app is written to `target\release\CubyZip.exe` and the command line to `target\release\cz.exe`. If the folder path has non-English letters, set `CARGO_TARGET_DIR` to a plain path first, for example `C:\derleme`.
 
+For the installer, get [Inno Setup 7](https://jrsoftware.org/isinfo.php) and run `ISCC kurulum\kurulum.iss`. If you built to another folder, add `/DKaynak=C:\derleme\release`.
+
 ### License
 
-MIT, see `LICENSE`. Uses eframe/egui (window), zstd, liblzma, flate2 and zip (compression), blake3 (checksums) and image (picture preview).
+MIT, see `LICENSE`. Uses eframe/egui (window), zstd, liblzma, flate2 and zip (compression), blake3 (checksums), image (picture preview) and Inno Setup (installer).

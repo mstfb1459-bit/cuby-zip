@@ -11,6 +11,9 @@ use corseus_ortak::{eframe, egui, ikif, ton, win};
 use cuby_motor::is::AD;
 
 fn main() {
+    if std::env::args().nth(1).is_some_and(|k| cekirdek::kurulum_komutu(&k)) {
+        return;
+    }
     // Gezgin'den gelen istek önce kuyruğa girer; pencere açıksa onu o yapar.
     kabuk::gelen();
     let zil = kabuk::Zil::yeni();

@@ -226,10 +226,25 @@ fn ayar_yolu() -> PathBuf {
     is::klasor().join("ayar.json")
 }
 
+fn ayar_oku() -> Ayar {
+    let a: Ayar = fs::read(ayar_yolu()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+    dil::sec(a.ingilizce.unwrap_or_else(dil::windows_ingilizce));
+    a
+}
+
+/// Kurulum programının pencere açmadan çalıştırdığı komutlar.
+pub fn kurulum_komutu(komut: &str) -> bool {
+    match komut {
+        "--kur" => kabuk::kurulum(!ayar_oku().kabuk_kapali),
+        "--kaldir" => kabuk::kaldirma(),
+        _ => return false,
+    }
+    true
+}
+
 impl Cekirdek {
     pub fn yeni(ctx: Context, zil: kabuk::Zil) -> Arc<Cekirdek> {
-        let ayar: Ayar = fs::read(ayar_yolu()).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
-        dil::sec(ayar.ingilizce.unwrap_or_else(dil::windows_ingilizce));
+        let ayar = ayar_oku();
         let hizli = Arc::new(HizliAlan::ac(is::klasor().join("hizli"), ayar.hizli_sinir()));
         is::hiz_koy(ayar.hiz);
         let c = Arc::new(Cekirdek {

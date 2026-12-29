@@ -18,7 +18,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 const TUR: &str = "Corseus.CubyZip";
 const ARSIVLER: [&str; 3] = ["zip", "7z", "rar"];
 /// Menü değişince artar ki eski kayıtlar tazelensin.
-const SURUM: u32 = 1;
+const SURUM: u32 = 2;
 
 fn kok(a: &str) -> Vec<u16> {
     genis(&format!("Software\\Classes\\{a}"))
@@ -45,7 +45,8 @@ fn sil(anahtar: &str) {
 
 fn menu_yerleri() -> Vec<String> {
     let mut v = vec!["*\\shell\\CubyZip".to_string(), "Directory\\shell\\CubyZip".into()];
-    v.extend(ARSIVLER.iter().map(|u| format!("SystemFileAssociations\\.{u}\\shell\\CubyZip")));
+    // Uzantının kendisine bağlı menü, dosyayı başka bir program açacak olsa da durur.
+    v.extend(["cuby"].iter().chain(&ARSIVLER).map(|u| format!("SystemFileAssociations\\.{u}\\shell\\CubyZip")));
     v
 }
 
@@ -65,20 +66,56 @@ pub fn esitle(acik: bool) {
     if std::env::var_os("CORSEUS_VERI").is_some() && std::env::var_os("CORSEUS_KABUK").is_none() {
         return;
     }
-    let Ok(exe) = std::env::current_exe() else { return };
-    let exe = exe.display().to_string();
+    // Kurulu program dururken başka yerdeki bir kopya açılırsa menü kurulu olanda kalır.
+    let Some(exe) = kayitli().filter(|y| Path::new(y).is_file()).or_else(ben) else { return };
+    esitle_su(acik, &exe);
+}
+
+fn esitle_su(acik: bool, exe: &str) {
     let imza = format!("{SURUM}|{}|{exe}", dil::ingilizce());
     let var = oku(TUR, "Imza");
-    if if acik { var.as_ref() == Some(&imza) } else { var.is_none() } {
+    if if acik { var.as_ref() == Some(&imza) && saglam() } else { var.is_none() } {
         return;
     }
     kaldir();
     if acik {
-        kur(&exe);
+        kur(exe);
         yaz(TUR, "Imza", &imza);
     }
     unsafe {
         SHChangeNotify(SHCNE_ASSOCCHANGED as i32, SHCNF_IDLIST, null(), null());
+    }
+}
+
+/// Başka bir program ya da temizlik aracı kayıtların bir kısmını silmişse yeniden yazılır.
+fn saglam() -> bool {
+    oku(".cuby", "").as_deref() == Some(TUR) && oku(&format!("{TUR}\\DefaultIcon"), "").is_some() && menu_yerleri().iter().all(|y| oku(y, "MUIVerb").is_some())
+}
+
+fn ben() -> Option<String> {
+    Some(std::env::current_exe().ok()?.display().to_string())
+}
+
+/// Menünün şu an çalıştırdığı program.
+fn kayitli() -> Option<String> {
+    oku(TUR, "Imza")?.splitn(3, '|').nth(2).map(Into::into)
+}
+
+/// Kurulum programı çağırır: simge ve menü, program hiç açılmadan hazır olur.
+pub fn kurulum(acik: bool) {
+    if let Some(b) = ben() {
+        esitle_su(acik, &b);
+    }
+}
+
+/// Program kaldırılırken çağrılır. Menü başka bir kopyanınsa ona dokunmaz.
+pub fn kaldirma() {
+    let k = kayitli();
+    if k.is_none() || k == ben() || k.is_some_and(|y| !Path::new(&y).is_file()) {
+        kaldir();
+        unsafe {
+            SHChangeNotify(SHCNE_ASSOCCHANGED as i32, SHCNF_IDLIST, null(), null());
+        }
     }
 }
 
@@ -111,7 +148,7 @@ fn kur(exe: &str) {
         ("guncelle", iki("Güncelle", "Update")),
         ("zip", iki("Zip'e çevir", "Convert to zip")),
     ]);
-    menu(&format!("{TUR}\\shell\\CubyZip"), &m);
+    menu("SystemFileAssociations\\.cuby\\shell\\CubyZip", &m);
     yaz(".cuby", "", TUR);
     yaz(".cuby\\OpenWithProgids", TUR, "");
 

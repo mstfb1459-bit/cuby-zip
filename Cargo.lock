@@ -662,7 +662,7 @@ dependencies = [
 
 [[package]]
 name = "corseus-ortak"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "eframe",
  "raw-window-handle",
@@ -714,7 +714,7 @@ dependencies = [
 
 [[package]]
 name = "cuby-motor"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "blake3",
  "chrono",
@@ -731,7 +731,7 @@ dependencies = [
 
 [[package]]
 name = "cuby-zip"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "corseus-ortak",

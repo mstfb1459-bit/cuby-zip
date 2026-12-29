@@ -8,8 +8,8 @@ use std::{env, fs, path::PathBuf, process::Command};
 // Türkçe harf \x ile yazılır; böylece dosyanın harf kodlaması sorun çıkarmaz.
 const RC: &str = r#"1 ICON "logo.ico"
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION @VIRGUL@,0
+PRODUCTVERSION @VIRGUL@,0
 FILEOS 0x40004
 FILETYPE 0x1
 {
@@ -21,8 +21,8 @@ FILETYPE 0x1
       VALUE "FileDescription", "Cuby Zip"
       VALUE "ProductName", "Cuby Zip"
       VALUE "OriginalFilename", "CubyZip.exe"
-      VALUE "FileVersion", "1.0.0"
-      VALUE "ProductVersion", "1.0.0"
+      VALUE "FileVersion", "@SURUM@"
+      VALUE "ProductVersion", "@SURUM@"
     }
   }
   BLOCK "VarFileInfo"
@@ -37,7 +37,8 @@ fn main() {
     println!("cargo:rerun-if-changed=build.rs");
     let cikti = PathBuf::from(env::var("OUT_DIR").unwrap());
     fs::write(cikti.join("logo.ico"), logo::ico()).expect("simge yazılamadı");
-    fs::write(cikti.join("kaynak.rc"), RC).expect("kaynak yazılamadı");
+    let surum = env::var("CARGO_PKG_VERSION").unwrap();
+    fs::write(cikti.join("kaynak.rc"), RC.replace("@VIRGUL@", &surum.replace('.', ",")).replace("@SURUM@", &surum)).expect("kaynak yazılamadı");
     // windres (simgeyi exe'ye gömen araç) PATH'te aranır; başka yerdeyse MINGW_BIN ile gösterilir.
     let windres = env::var("MINGW_BIN").map_or_else(|_| "windres".into(), |b| format!("{b}/windres.exe"));
     let s = Command::new(windres)
